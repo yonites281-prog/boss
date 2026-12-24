@@ -68,7 +68,7 @@ const bot = new TelegramBot(process.env.BOT_TOKEN, {
 });
 
 const socket = io(`http://127.0.0.1:${process.env.APP_PORT || process.env.PORT || 8000}`);
-const WEBAPP_URL = 'https://yonites281-prog.github.io/boss/'
+const WEBAPP_URL = 'https://yonites281-prog.github.io/boss/';
 
 const ADMIN_ID = process.env.ADMIN_ID || ''; 
 
@@ -192,7 +192,7 @@ bot.on('contact', async (msg) => {
 
 bot.onText(/\/admin/, (msg) => {
   if (msg.from.id.toString() !== ADMIN_ID) return sendMessageSafe(msg.chat.id, "⚠️ ይህን ማዘዣ ማድረግ የሚችለው አስተዳዳሪው ብቻ ነው።");
-  sendMessageSafe(msg.chat.id, '🛡️ Admin Dashboard\n\nከታች ያለውን ቁልፍ ይጫኑ።', { reply_markup: { inline_keyboard: [[{ text: '📊 Open Dashboard', web_app: { url: `${WEBAPP_URL}/admin.html` } }], [{ text: '🌐 Open in Browser', url: `${WEBAPP_URL}/admin.html` }]] } });
+  sendMessageSafe(msg.chat.id, '🛡️ Admin Dashboard\n\nከታች ያለውን ቁልፍ ይጫኑ።', { reply_markup: { inline_keyboard: [[{ text: '📊 Open Dashboard', web_app: { url: `${WEBAPP_URL}admin.html` } }], [{ text: '🌐 Open in Browser', url: `${WEBAPP_URL}admin.html` }]] } });
 });
 
 // Menu Commands
