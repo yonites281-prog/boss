@@ -107,10 +107,14 @@ async function getInviteSettings() {
 
 // ==================== BOT COMMANDS & HANDLERS ====================
 
+const _axMenu = require('axios');
+function callSetMenu(p){return _axMenu.post('https://api.telegram.org/bot'+process.env.BOT_TOKEN+'/setChatMenuButton',p).catch(()=>{});}
+callSetMenu({menu_button:{type:'commands'}});
+async function setMenuLocked(cid,ok){if(ok){await callSetMenu({chat_id:Number(cid),menu_button:{type:'web_app',text:'Play Lucky bingo',web_app:{url:WEBAPP_URL}}});}else{await callSetMenu({chat_id:Number(cid),menu_button:{type:'commands'}});}}
 bot.onText(/\/start(?:\s+(.+))?/, async (msg, match) => {
   const chatId = msg.chat.id; 
   const userId = msg.from.id.toString();
-  const referrerId = match[1]; 
+  const referrerId = match[1]; const _uM = await User.findOne({ telegram_id: userId }).select('phone').lean(); await setMenuLocked(chatId, !!(_uM && _uM.phone)); 
 
   try {
     const user = await User.findOne({ telegram_id: userId });
