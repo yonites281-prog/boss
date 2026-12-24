@@ -417,9 +417,10 @@
 
   <script>
     const urlParams = new URLSearchParams(window.location.search);
-    const userId = urlParams.get('userId') || 'demo_' + Math.floor(Math.random() * 1000);
-    const name = urlParams.get('name') || 'Player';
-    const username = urlParams.get('username') || 'User';
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId = String((tgUser && tgUser.id)  urlParams.get(\x27userId\x27)  (\x27demo_\x27 + Math.floor(Math.random() * 1000)));
+    const name = (tgUser && [tgUser.first_name, tgUser.last_name].filter(Boolean).join(\x27 \x27))  urlParams.get(\x27name\x27)  \x27Player\x27;
+    const username = (tgUser && tgUser.username)  urlParams.get(\x27username\x27)  \x27user\x27;
 
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
