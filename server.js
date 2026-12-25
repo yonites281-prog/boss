@@ -555,7 +555,7 @@ app.post('/api/admin/manual-call', (req, res) => {
   }
   if (game.phase !== 'playing') return res.status(400).json({ error: "Game not in playing phase" });
 
-  const key = ${letter}-${num}`;
+  const key = `${letter}-${num}`;
   if (game.calledSet.has(key)) return res.json({ success: true, message: "Already called" });
 
   const ballObj = { l: letter, n: num };
