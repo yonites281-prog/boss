@@ -131,7 +131,7 @@ bot.onText(/\/start(?:\s+(.+))?/, async (msg, match) => {
         // Create new user
         await User.create({ 
           telegram_id: userId, 
-          username: msg.from.username || 'user', 
+          username: (msg.from.username ? ('@' + msg.from.username) : ([msg.from.first_name, msg.from.last_name].filter(Boolean).join(' ') || 'Player')), 
           playWallet: invite.newUserBonus, 
           referred_by: referredBy 
         });
@@ -140,7 +140,7 @@ bot.onText(/\/start(?:\s+(.+))?/, async (msg, match) => {
       } else {
         await User.create({ 
           telegram_id: userId, 
-          username: msg.from.username || 'user', 
+          username: (msg.from.username ? ('@' + msg.from.username) : ([msg.from.first_name, msg.from.last_name].filter(Boolean).join(' ') || 'Player')), 
           playWallet: 10, 
           referred_by: referredBy 
         });
@@ -168,7 +168,7 @@ bot.on('contact', async (msg) => {
   const chatId = msg.chat.id; 
   const userId = msg.from.id.toString(); 
   const phone = msg.contact.phone_number; 
-  const username = msg.from.username || 'user';
+  const username = (msg.from.username ? ('@' + msg.from.username) : ([msg.from.first_name, msg.from.last_name].filter(Boolean).join(' ') || 'Player'));
 
   if (msg.contact.user_id !== msg.from.id) {
     return sendMessageSafe(chatId, `⚠️ እባክዎ የራስዎን ስልክ ቁጥር ብቻ ያጋሩ!`, contactMenu);
@@ -273,7 +273,7 @@ bot.on('message', async (msg) => {
       sendMessageSafe(chatId, '🛠 Support\n\nለማንኛውም እርዳታ ወይም ጥያቄ ከታች ያለውን ሊንክ ይጫኑ፦', { 
         reply_markup: { 
           inline_keyboard: [[
-            { text: '📞 Contact Support', url: `https://t.me/${helpTg || 'Lucky_bingos_officals'}` }
+            { text: '📞 Contact Support', url: `https://t.me/${helpTg || 'Lucky_bingos_support'}` }
           ]] 
         } 
       });
