@@ -327,10 +327,10 @@ app.post('/api/admin/process-transaction', async (req, res) => {
           const bonusAmount = (amount * percent) / 100;
           const totalAdd = amount + bonusAmount;
           await User.updateOne({ telegram_id: String(telegram_id) }, { $inc: { playWallet: totalAdd } });
-          sendTelegramMessage(telegram_id, `✅ `${amount} Birr ሂሳብ ተሞልቷል!\n🎁 ተጨማሪ `${bonusAmount.toFixed(2)} Birr ቦነስ አግኝተዋል!`);
+          sendTelegramMessage(telegram_id, `✅ ${amount} Birr ሂሳብ ተሞልቷል!\n🎁 ተጨማሪ ${bonusAmount.toFixed(2)} Birr ቦነስ አግኝተዋል!`);
         } else {
           await User.updateOne({ telegram_id: String(telegram_id) }, { $inc: { playWallet: amount } });
-          sendTelegramMessage(telegram_id, `✅ `${amount} Birr ሂሳብ ተሞልቷል!`);
+          sendTelegramMessage(telegram_id, `✅ ${amount} Birr ሂሳብ ተሞልቷል!`);
         }
       }
     } else if (action === 'reject') {
@@ -555,7 +555,7 @@ app.post('/api/admin/manual-call', (req, res) => {
   }
   if (game.phase !== 'playing') return res.status(400).json({ error: "Game not in playing phase" });
 
-  const key = `${letter}-${num}`;
+  const key = ${letter}-${num}`;
   if (game.calledSet.has(key)) return res.json({ success: true, message: "Already called" });
 
   const ballObj = { l: letter, n: num };
@@ -757,13 +757,13 @@ function callBall() {
   let availableBalls = [];
   for (const [l, range] of Object.entries(COLUMNS)) {
     for (let n = range.min; n <= range.max; n++) {
-      if (!game.calledSet.has(`${l}-${n}`)) availableBalls.push({ l, n });
+      if (!game.calledSet.has(${l}-${n}`)) availableBalls.push({ l, n });
     }
   }
   if (availableBalls.length === 0) { endGame([]); return; }
   const ball = availableBalls[Math.floor(Math.random() * availableBalls.length)];
   game.called.push(ball);
-  game.calledSet.add(`${ball.l}-${ball.n}`);
+  game.calledSet.add(${ball.l}-${ball.n}`);
   io.emit('ballCalled', { ball, called: game.called });
   io.emit('gameUpdate', getPublicGame());
   const winners = checkBingo();
@@ -797,7 +797,7 @@ function isBingo(grid) {
     let ok = true;
     for (let c = 0; c < 5; c++) {
       const cell = grid[r][c];
-      if (!cell.free && !game.calledSet.has(`${cell.l}-${cell.n}`)) { ok = false; break; }
+      if (!cell.free && !game.calledSet.has(${cell.l}-${cell.n}`)) { ok = false; break; }
     }
     if (ok) return true;
   }
@@ -805,15 +805,15 @@ function isBingo(grid) {
     let ok = true;
     for (let r = 0; r < 5; r++) {
       const cell = grid[r][c];
-      if (!cell.free && !game.calledSet.has(`${cell.l}-${cell.n}`)) { ok = false; break; }
+      if (!cell.free && !game.calledSet.has(${cell.l}-${cell.n}`)) { ok = false; break; }
     }
     if (ok) return true;
   }
   let d1 = true, d2 = true;
   for (let i = 0; i < 5; i++) {
     const c1 = grid[i][i], c2 = grid[i][4 - i];
-    if (!c1.free && !game.calledSet.has(`${c1.l}-${c1.n}`)) d1 = false;
-    if (!c2.free && !game.calledSet.has(`${c2.l}-${c2.n}`)) d2 = false;
+    if (!c1.free && !game.calledSet.has(${c1.l}-${c1.n}`)) d1 = false;
+    if (!c2.free && !game.calledSet.has(${c2.l}-${c2.n}`)) d2 = false;
   }
   return d1 || d2;
 }
