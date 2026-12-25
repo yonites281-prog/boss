@@ -326,10 +326,10 @@ app.post('/api/admin/process-transaction', async (req, res) => {
           const percent = parseInt(percentStr) || 10;
           const bonusAmount = (amount * percent) / 100;
           const totalAdd = amount + bonusAmount;
-          await User.updateOne({ telegram_id: String(telegram_id) }, { `$inc: { playWallet: totalAdd } });
+          await User.updateOne({ telegram_id: String(telegram_id) }, { $inc: { playWallet: totalAdd } });
           sendTelegramMessage(telegram_id, `✅ `${amount} Birr ሂሳብ ተሞልቷል!\n🎁 ተጨማሪ `${bonusAmount.toFixed(2)} Birr ቦነስ አግኝተዋል!`);
         } else {
-          await User.updateOne({ telegram_id: String(telegram_id) }, { `$inc: { playWallet: amount } });
+          await User.updateOne({ telegram_id: String(telegram_id) }, { $inc: { playWallet: amount } });
           sendTelegramMessage(telegram_id, `✅ `${amount} Birr ሂሳብ ተሞልቷል!`);
         }
       }
