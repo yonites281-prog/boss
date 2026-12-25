@@ -313,37 +313,32 @@ app.post('/api/admin/notify-new-tx', (req, res) => {
   res.json({ success: true });
 });
 
-app.post('/api/admin/process-transaction', async (req, res) => {
-  if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" });
-  const { txId, telegram_id, type, amount, action } = req.body;
-
-  if (action === 'approve') {
-    await Transaction.findByIdAndUpdate(txId, { status: 'approved' });
-    if (type === 'deposit') {
-      const enabled = await getSetting('deposit_bonus_enabled');
-      if (enabled === '1') {
-        const percentStr = await getSetting('deposit_bonus_percent');
-        const percent = parseInt(percentStr) || 10;
-        const bonusAmount = (amount * percent) / 100;
-        const totalAdd = amount + bonusAmount;
-        await User.updateOne({ telegram_id }, { $inc: { playWallet: totalAdd } });
-        sendTelegramMessage(telegram_id, `✅ የ ${amount} Birr ዲፖዚት ተቀባይነት አግኝቷል!\n🎁 ተጨማሪ ${bonusAmount.toFixed(2)} Birr ቦነስ አግኝተዋል!`);
-      } else {
-        await User.updateOne({ telegram_id }, { $inc: { playWallet: amount } });
-        sendTelegramMessage(telegram_id, `✅ የ ${amount} Birr ዲፖዚት ተቀባይነት አግኝቷል!`);
+app.post('/api/admin/process-transaction', async (req, res) => {n  if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" });
+  try {
+    const { txId, telegram_id, type, amount, action } = req.body;
+    const numAmt = Number(amount) || 0; const uid = String(telegram_id || '').trim();
+    const txDoc = await Transaction.findById(txId);
+    if (!txDoc) return res.status(404).json({ error: "Transaction not found" });
+    if (txDoc.status !== 'pending') return res.json({ success: true, alreadyProcessed: true });
+    if (action === 'approve') {
+      await Transaction.findByIdAndUpdate(txId, { status: 'approved' });
+      if (type === 'deposit') {
+        const enabled = await getSetting('deposit_bonus_enabled');
+        const pct = enabled === '1' ? (parseInt(await getSetting('deposit_bonus_percent')) || 10) : 0;
+        const bonus = (numAmt * pct) / 100; const totalAdd = numAmt + bonus;
+        await User.updateOne({ telegram_id: uid }, { $inc: { playWallet: totalAdd } }, { upsert: true });
+        io.emit('walletUpdated', { userId: uid });
+        sendTelegramMessage(uid, bonus > 0 ? (? ? ${numAmt} Birr ???? ?????? ?????!\\n?? ???? ${bonus.toFixed(2)} Birr ??? ????!) : (? ? ${numAmt} Birr ???? ?????? ?????!));
+      } else if (type === 'withdraw') {
+        sendTelegramMessage(uid, ? ? ${numAmt} Birr ?? ???? ?????!);
       }
-    } else if (type === 'withdraw') {
-      sendTelegramMessage(telegram_id, `✅ የ ${amount} Birr ወጪ (Withdraw) ተፈቅዷል!`);
+    } else if (action === 'reject') {
+      await Transaction.findByIdAndUpdate(txId, { status: 'rejected' });
+      if (type === 'withdraw') { await User.updateOne({ telegram_id: uid }, { $inc: { winWallet: numAmt } }); io.emit('walletUpdated', { userId: uid }); }
+      sendTelegramMessage(uid, ? ? ${numAmt} Birr ${type === 'deposit' ? '????' : '??'} ???? ??? ??????`);
     }
     res.json({ success: true });
-  } else {
-    await Transaction.findByIdAndUpdate(txId, { status: 'rejected' });
-    if (type === 'withdraw') {
-      await User.updateOne({ telegram_id }, { $inc: { winWallet: amount } });
-    }
-    sendTelegramMessage(telegram_id, `❌ የ ${amount} Birr ጥያቄዎ ውድቅ ተደርጓል።`);
-    res.json({ success: true });
-  }
+  } catch (e) { console.error("Tx err:", e); res.status(500).json({ error: e.message }); }
 });
 
 app.get('/api/admin/active-players', (req, res) => {
@@ -1068,3 +1063,5 @@ io.on('connection', (socket) => {
 const PORT = process.env.APP_PORT || process.env.PORT || 8000;
 server.listen(PORT, '0.0.0.0', () => console.log(`🌐 Server running on http://0.0.0.0:${PORT}`));
 require('./bot');
+
+setInterval(() => { require('https').get('https://https://onrender.com').on('error', ()=>{}); }, 540000);

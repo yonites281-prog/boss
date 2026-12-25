@@ -438,7 +438,7 @@
       }, 3000);
     }
 
-    const socket = io();
+    const socket = io({ transports: ['websocket', 'polling'] });
     let myCartelas = [];
     let currentUser = {};
     let myCardsData = [];

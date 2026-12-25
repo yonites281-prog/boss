@@ -1768,14 +1768,7 @@
       navigator.clipboard.writeText(text).then(() => alert(`✅ Copied: ${text}`));
     }
 
-    function processTx(txId, telegram_id, type, amount, action) {
-      fetch('/api/admin/process-transaction', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': adminCode },
-        body: JSON.stringify({ txId, telegram_id, type, amount, action })
-      }).then(res => res.json()).then(resData => {
-        if (resData.success) loadData(); 
-      });
+    async function processTx(txId, telegram_id, type, amount, action) { try { const r = await fetch('/api/admin/process-transaction', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': adminCode }, body: JSON.stringify({ txId, telegram_id: String(telegram_id), type, amount: Number(amount), action }) }); const resData = await r.json(); if (resData.success) { alert(action === 'approve' ? '? Approved!' : '? Rejected!'); loadData(); } else { alert('Error: ' + (resData.error || 'Failed')); } } catch (e) { alert('Network error: ' + e.message); } });
     }
 
     function changePassword() {
