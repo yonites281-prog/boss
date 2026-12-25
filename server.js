@@ -591,8 +591,23 @@ app.get('/api/admin/robotic-settings', (req, res) => {
   res.json({ enabled: roboticEnabled, count: roboticCount, winRate: roboticWinRate, names: roboticNames });
 });
 
+let roboticAutoRange = false, roboticMinBots = 190, roboticMaxBots = 250;
+let customWinnerPlan = { active: false, realUserIds: [], ghostWinners: 0 };
 app.post('/api/admin/robotic-settings', async (req, res) => {
   if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" });
+  const { enabled, count, winRate, names, autoRange, minBots, maxBots } = req.body;
+  if (enabled !== undefined) { roboticEnabled = !!enabled; await setSetting('robotic_enabled', roboticEnabled ? '1' : '0'); }
+  if (autoRange !== undefined) { roboticAutoRange = !!autoRange; }
+  if (minBots !== undefined) { roboticMinBots = Math.max(1, Math.min(1000, parseInt(minBots) || 190)); }
+  if (maxBots !== undefined) { roboticMaxBots = Math.max(roboticMinBots, Math.min(1000, parseInt(maxBots) || 250)); }
+  if (roboticAutoRange) { roboticCount = Math.floor(Math.random() * (roboticMaxBots - roboticMinBots + 1)) + roboticMinBots; await setSetting('robotic_count', String(roboticCount)); }
+  else if (count !== undefined) { roboticCount = Math.max(1, Math.min(1000, parseInt(count) || 10)); await setSetting('robotic_count', String(roboticCount)); }
+  if (winRate !== undefined) { roboticWinRate = Math.max(0, Math.min(100, parseInt(winRate) || 0)); await setSetting('robotic_winrate', String(roboticWinRate)); }
+  if (Array.isArray(names)) { roboticNames = names; await setSetting('robotic_names', JSON.stringify(roboticNames)); }
+  res.json({ success: true, count: roboticCount, autoRange: roboticAutoRange, minBots: roboticMinBots, maxBots: roboticMaxBots });
+});
+app.get('/api/admin/custom-winner', (req, res) => { if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" }); res.json(customWinnerPlan); });
+app.post('/api/admin/custom-winner', (req, res) => { if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" }); const { active, realUserIds, ghostWinners } = req.body; customWinnerPlan = { active: !!active, realUserIds: Array.isArray(realUserIds) ? realUserIds.map(String) : [], ghostWinners: Math.max(0, parseInt(ghostWinners) || 0) }; res.json({ success: true, plan: customWinnerPlan }); });
   const { enabled, count, winRate, names } = req.body;
 
   if (enabled !== undefined) { roboticEnabled = !!enabled; await setSetting('robotic_enabled', roboticEnabled ? '1' : '0'); }
