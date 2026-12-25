@@ -430,27 +430,7 @@
         </div>
       </div>
 
-      <div id="controlTab" class="tab-content hidden">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <h3>GAME PHASE</h3>
-            <p id="gamePhaseDisplay2" class="green">WAITING</p>
-          </div>
-          <div class="stat-card">
-            <h3>LAST CALL</h3>
-            <p id="lastCallDisplay2" class="yellow">-</p>
-          </div>
-          <div class="stat-card">
-            <h3>CARDS TAKEN</h3>
-            <p id="cardsTakenDisplay2" class="white">0</p>
-          </div>
-          <div class="stat-card">
-            <h3>DERASH</h3>
-            <p id="derashDisplay2" class="yellow">0 Birr</p>
-          </div>
-        </div>
-
-        <div class="section-card">
+      <div id="controlTab" class="tab-content hidden"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px;"><div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">ROOM</div><div id="roomBetDisplay2" style="font-size:15px;font-weight:bold;color:#fbbf24;margin-top:4px;">Classic 10 ETB</div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">PHASE</div><div id="gamePhaseDisplay2" style="font-size:15px;font-weight:bold;color:#10b981;margin-top:4px;">WAITING</div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">CARTELA SELECTION TIMER</div><div id="selectionTimerDisplay2" style="font-size:15px;font-weight:bold;color:#fbbf24;margin-top:4px;">Waiting</div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">CALLS / LAST</div><div style="font-size:15px;font-weight:bold;color:#38bdf8;margin-top:4px;"><span id="callsCountDisplay2">0</span> / <span id="lastCallDisplay2">-</span></div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">CARDS SOLD / DERASH</div><div style="font-size:15px;font-weight:bold;color:#fbbf24;margin-top:4px;"><span id="cardsTakenDisplay2">0</span> / <span id="derashDisplay2">0 Birr</span></div></div></div><div class="section-card">
           <div class="section-card-title">🎮 Game Controls</div>
           <div class="control-buttons">
             <button class="control-btn btn-start" onclick="gameControl('start')">▶️ Start (New Game)</button>
