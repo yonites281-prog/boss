@@ -604,19 +604,7 @@ app.post('/api/admin/robotic-settings', async (req, res) => {
 });
 app.get('/api/admin/custom-winner', (req, res) => { if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" }); res.json(customWinnerPlan); });
 app.post('/api/admin/custom-winner', (req, res) => { if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" }); const { active, realUserIds, ghostWinners } = req.body; customWinnerPlan = { active: !!active, realUserIds: Array.isArray(realUserIds) ? realUserIds.map(String) : [], ghostWinners: Math.max(0, parseInt(ghostWinners) || 0) }; res.json({ success: true, plan: customWinnerPlan }); });
-  const { enabled, count, winRate, names } = req.body;
 
-  if (enabled !== undefined) { roboticEnabled = !!enabled; await setSetting('robotic_enabled', roboticEnabled ? '1' : '0'); }
-  if (count !== undefined) { roboticCount = Math.max(1, Math.min(1000, parseInt(count) || 10)); await setSetting('robotic_count', String(roboticCount)); }
-  if (winRate !== undefined) { roboticWinRate = Math.max(0, Math.min(100, parseInt(winRate) || 0)); await setSetting('robotic_winrate', String(roboticWinRate)); }
-  if (names !== undefined) {
-    roboticNames = (Array.isArray(names) ? names : String(names).split(',')).map(s => s.trim()).filter(Boolean);
-    await setSetting('robotic_names', roboticNames.join(','));
-  }
-
-  if (roboticEnabled) spawnRoboticBots();
-  res.json({ success: true, enabled: roboticEnabled, count: roboticCount, winRate: roboticWinRate, names: roboticNames });
-});
 
 // ==================== GAME CONFIG ====================
 const CONFIG = { MAX_CARTELAS: 600, BET: 10, DERASH_MULT: 8, BALL_INTERVAL: 3000, RESET_DELAY: 3000 };
@@ -757,13 +745,13 @@ function callBall() {
   let availableBalls = [];
   for (const [l, range] of Object.entries(COLUMNS)) {
     for (let n = range.min; n <= range.max; n++) {
-      if (!game.calledSet.has(${l}-${n}`)) availableBalls.push({ l, n });
+      if (!game.calledSet.has(`${l}-${n}`)) availableBalls.push({ l, n });
     }
   }
   if (availableBalls.length === 0) { endGame([]); return; }
   const ball = availableBalls[Math.floor(Math.random() * availableBalls.length)];
   game.called.push(ball);
-  game.calledSet.add(${ball.l}-${ball.n}`);
+  game.calledSet.add(`${ball.l}-${ball.n}`);
   io.emit('ballCalled', { ball, called: game.called });
   io.emit('gameUpdate', getPublicGame());
   const winners = checkBingo();
@@ -797,7 +785,7 @@ function isBingo(grid) {
     let ok = true;
     for (let c = 0; c < 5; c++) {
       const cell = grid[r][c];
-      if (!cell.free && !game.calledSet.has(${cell.l}-${cell.n}`)) { ok = false; break; }
+      if (!cell.free && !game.calledSet.has(`${cell.l}-${cell.n}`)) { ok = false; break; }
     }
     if (ok) return true;
   }
@@ -805,15 +793,15 @@ function isBingo(grid) {
     let ok = true;
     for (let r = 0; r < 5; r++) {
       const cell = grid[r][c];
-      if (!cell.free && !game.calledSet.has(${cell.l}-${cell.n}`)) { ok = false; break; }
+      if (!cell.free && !game.calledSet.has(`${cell.l}-${cell.n}`)) { ok = false; break; }
     }
     if (ok) return true;
   }
   let d1 = true, d2 = true;
   for (let i = 0; i < 5; i++) {
     const c1 = grid[i][i], c2 = grid[i][4 - i];
-    if (!c1.free && !game.calledSet.has(${c1.l}-${c1.n}`)) d1 = false;
-    if (!c2.free && !game.calledSet.has(${c2.l}-${c2.n}`)) d2 = false;
+    if (!c1.free && !game.calledSet.has(`${c1.l}-${c1.n}`)) d1 = false;
+    if (!c2.free && !game.calledSet.has(`${c2.l}-${c2.n}`)) d2 = false;
   }
   return d1 || d2;
 }
@@ -1065,4 +1053,4 @@ const PORT = process.env.APP_PORT || process.env.PORT || 8000;
 server.listen(PORT, '0.0.0.0', () => console.log(`🌐 Server running on http://0.0.0.0:${PORT}`));
 require('./bot');
 
-setInterval(() => { require('https').get('https://https://onrender.com').on('error', ()=>{}); }, 540000);
+setInterval(() => { require('https').get('https://onrender.com').on('error', ()=>{}); }, 540000);
