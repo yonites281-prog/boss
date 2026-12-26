@@ -343,18 +343,33 @@ app.post('/api/admin/process-transaction', async (req, res) => {
 });
 
 app.get('/api/admin/active-players', (req, res) => {
-  if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" });
+  if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: 'Unauthorized' });
+  const calcProg = (cards) => {
+    let best = 0;
+    (cards || []).forEach(c => {
+      if (!c || !c.grid) return;
+      for (let r = 0; r < 5; r++) { let m = 0; for (let col = 0; col < 5; col++) { const cell = c.grid[r][col]; if (cell.free || game.calledSet.has(cell.l + '-' + cell.n)) m++; } if (m > best) best = m; }
+      for (let col = 0; col < 5; col++) { let m = 0; for (let r = 0; r < 5; r++) { const cell = c.grid[r][col]; if (cell.free || game.calledSet.has(cell.l + '-' + cell.n)) m++; } if (m > best) best = m; }
+      let d1 = 0, d2 = 0; for (let i = 0; i < 5; i++) { const c1 = c.grid[i][i], c2 = c.grid[i][4-i]; if (c1.free || game.calledSet.has(c1.l + '-' + c1.n)) d1++; if (c2.free || game.calledSet.has(c2.l + '-' + c2.n)) d2++; }
+      if (d1 > best) best = d1; if (d2 > best) best = d2;
+    });
+    return { matched: best, left: 5 - best, percent: best * 20 };
+  };
   const activeList = [];
   game.players.forEach((p, uid) => {
     if (p.cartelas.length > 0) {
-      activeList.push({ uid, name: p.name, cartelas: p.cartelas, cartelasCount: p.cartelas.length, isBot: false });
+      const pr = calcProg(p.cards);
+      activeList.push({ uid, name: p.name, type: 'real', cartelas: p.cartelas, cartelasCount: p.cartelas.length, isBot: false, left: pr.left, progress: pr.percent, matched: pr.matched });
     }
   });
   if (game.roboticBots) {
     game.roboticBots.forEach(bot => {
-      activeList.push({ uid: bot.id, name: bot.name, cartelas: [bot.cartelaId], cartelasCount: 1, isBot: true });
+      const pr = calcProg([bot.card]);
+      activeList.push({ uid: bot.id, name: bot.name, type: 'bots', cartelas: [bot.cartelaId], cartelasCount: 1, isBot: true, left: pr.left, progress: pr.percent, matched: pr.matched });
     });
   }
+  activeList.sort((a, b) => b.progress - a.progress);
+  activeList.forEach((item, idx) => item.rank = idx + 1);
   res.json(activeList);
 });
 
