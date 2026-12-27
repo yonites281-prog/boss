@@ -1169,6 +1169,8 @@ io.on('connection', (socket) => {
   });
 });
 
+
+app.get('/api/admin/channel-leaves', async (req, res) => { if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" }); const raw = await getSetting('channel_leaves_log'); let arr = []; try { arr = JSON.parse(raw || '[]'); } catch(e){} const cut = Date.now() - 86400000; arr = arr.filter(t => t > cut); res.json({ count: arr.length }); });
 const PORT = process.env.APP_PORT || process.env.PORT || 8000;
 server.listen(PORT, '0.0.0.0', () => console.log(`🌐 Server running on http://0.0.0.0:${PORT}`));
 require('./bot');

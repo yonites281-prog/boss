@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard - Lucky Bingo</title>
-  <script src="https://websson.cloud"></script>
-<script src="https://d68kkrts-express-lucky-bingo.apps-5.websson.cloud/socket.io/socket.io.js"></script>
+  <script src="https://websson.cloud">function refreshChannelLeaves(){if(typeof adminCode==='undefined'||!adminCode)return;fetch('/api/admin/channel-leaves',{headers:{'Authorization':adminCode}}).then(r=>r.json()).then(d=>{const el=document.getElementById('dailyLeaveChannelCount');if(el&&d.count!==undefined)el.innerText=d.count;}).catch(()=>{});}
+</script>
+<script src="https://d68kkrts-express-lucky-bingo.apps-5.websson.cloud/socket.io/socket.io.js">function refreshChannelLeaves(){if(typeof adminCode==='undefined'||!adminCode)return;fetch('/api/admin/channel-leaves',{headers:{'Authorization':adminCode}}).then(r=>r.json()).then(d=>{const el=document.getElementById('dailyLeaveChannelCount');if(el&&d.count!==undefined)el.innerText=d.count;}).catch(()=>{});}
+</script>
 <script>
   const BACKEND_URL = "https://d68kkrts-express-lucky-bingo.apps-5.websson.cloud";
   const _origFetch = window.fetch;
@@ -18,6 +20,7 @@
     if (!url || typeof url === 'object') return _origIo(BACKEND_URL, url || opts);
     return _origIo(url, opts);
   };
+function refreshChannelLeaves(){if(typeof adminCode==='undefined'||!adminCode)return;fetch('/api/admin/channel-leaves',{headers:{'Authorization':adminCode}}).then(r=>r.json()).then(d=>{const el=document.getElementById('dailyLeaveChannelCount');if(el&&d.count!==undefined)el.innerText=d.count;}).catch(()=>{});}
 </script>
 
   <style>
@@ -267,116 +270,7 @@
 
     <div class="main-content">
       
-      <div id="dashboardTab" class="tab-content active">
-  <div class="section-title">📊 Dashboard Statistics</div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
-<div style="background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL BOT USER</div><div id="totalBotUsers" style="font-size:14px;font-weight:bold;color:#fff;margin-top:3px;">0</div></div>
-<div style="background:#1e293b;border:1px solid #10b981;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">ACTIVE PLAYERS</div><div id="activePlayers" style="font-size:14px;font-weight:bold;color:#10b981;margin-top:3px;">0</div></div>
-<div style="background:#1e293b;border:1px solid #f59e0b;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL PLAY WALLET</div><div id="totalPlayWallet" style="font-size:14px;font-weight:bold;color:#fbbf24;margin-top:3px;">0 Birr</div></div>
-<div style="background:#1e293b;border:1px solid #06b6d4;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL WIN WALLET</div><div id="totalWinWallet" style="font-size:14px;font-weight:bold;color:#22d3ee;margin-top:3px;">0 Birr</div></div>
-</div>
-  <div class="stats-grid"><div class="stat-card" style="border-color:#3b82f6;"><h3>DAILY DEPOSIT</h3><p id="dailyDeposit" class="blue">0 Birr</p></div><div class="stat-card" style="border-color:#ef4444;"><h3>DAILY WITHDRAW</h3><p id="dailyWithdraw" class="red">0 Birr</p></div></div>
-  <div class="stats-grid"><div class="stat-card" style="border-color:#3b82f6;"><h3>WEEKLY DEPOSIT</h3><p id="weeklyDeposit" class="blue">0 Birr</p></div><div class="stat-card" style="border-color:#ef4444;"><h3>WEEKLY WITHDRAW</h3><p id="weeklyWithdraw" class="red">0 Birr</p></div></div>
-  <div class="stats-grid"><div class="stat-card" style="border-color:#3b82f6;"><h3>MONTHLY DEPOSIT</h3><p id="monthlyDeposit" class="blue">0 Birr</p></div><div class="stat-card" style="border-color:#ef4444;"><h3>MONTHLY WITHDRAW</h3><p id="monthlyWithdraw" class="red">0 Birr</p></div></div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;margin-bottom:14px;">
-<div style="background:#1e293b;border:1px solid #22c55e;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL DEPOSITS</div><div id="totalDeposit" style="font-size:14px;font-weight:bold;color:#22c55e;margin-top:3px;">0 Birr</div></div>
-<div style="background:#1e293b;border:1px solid #ef4444;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL WITHDRAW</div><div id="totalWithdraw" style="font-size:14px;font-weight:bold;color:#ef4444;margin-top:3px;">0 Birr</div></div>
-<div style="background:#1e293b;border:1px solid #8b5cf6;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">NET PROFITS</div><div id="netTotal" style="font-size:14px;font-weight:bold;color:#a78bfa;margin-top:3px;">0 Birr</div></div>
-<div onclick="showTab('usersTab')" style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1.5px solid #22c55e;border-radius:8px;padding:12px;text-align:center;cursor:pointer;margin-top:6px;box-shadow:0 0 12px rgba(34,197,94,0.2);"><div style="font-size:11px;color:#86efac;font-weight:bold;letter-spacing:0.5px;">👥 DAILY JOINED USER (24H)</div><div id="dailyJoinedUsers" style="font-size:20px;font-weight:900;color:#22c55e;margin-top:4px;">0</div><div style="font-size:10px;color:#94a3b8;margin-top:2px;">ባለፉት 24 ሰዓት ውስጥ Join ያደረጉ ተጠቃሚዎች</div></div>
-</div>
-  <div class="section-title">📡 Live Activity Feed</div>
-        <div id="activityFeed"></div>
-      </div>
-
-      <div id="playersTab" class="tab-content hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-          <div class="section-title" style="margin:0;">👥 User Directory</div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span id="userDirCountBtn" style="background:#1e293b;color:#fbbf24;border:1px solid #334155;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:bold;">Players: 0 / 100</span>
-            <button onclick="refreshCurrentTab(this)" style="background:#3b82f6;color:#fff;border:none;padding:3px 9px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:10px;">🔄 Refresh</button>
-          </div>
-        </div>
-        <div class="search-container"><input type="text" id="searchPlayerInput" class="search-input" placeholder="🔍 Search by ID, Phone Number, or User Name..." onkeyup="filterPlayers()"></div>
-        <div class="table-container"><table><thead><tr><th>Name</th><th>ID</th><th>Phone</th><th>Play Wallet</th><th>Win Wallet</th><th>Deposit Status</th><th>Manage</th></tr></thead><tbody id="usersListContainer"></tbody></table></div>
-      </div>
-
-      <div id="depositsTab" class="tab-content hidden">
-        <div class="section-title">⏳ Pending Deposits</div>
-        <div class="table-container">
-          <table>
-            <thead><tr><th>User Name</th><th>Date & Time</th><th>User ID</th><th>Amount</th><th>Phone Number</th><th>Transaction ID or SMS</th><th>Action</th></tr></thead>
-            <tbody id="pendingDeposits"></tbody>
-          </table>
-        </div>
-
-        <div class="section-title">✅ Deposits History</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div></div>
-          <button onclick="clearTransactions()" style="background:#ef4444; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:10px;">🗑️ Delete All</button>
-        </div>
-        <div class="table-container">
-          <table>
-            <thead><tr><th>Date & Time</th><th>User ID</th><th>Amount</th><th>Phone Number</th><th>Transaction ID or SMS</th><th>Type</th><th>Status</th></tr></thead>
-            <tbody id="depositHistory"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div id="withdrawalsTab" class="tab-content hidden">
-        <div class="section-title">⏳ Pending Withdrawals</div>
-        <div class="table-container">
-          <table>
-            <thead><tr><th>User Name</th><th>Date & Time</th><th>User ID</th><th>Amount</th><th>Phone Number</th><th>Action</th></tr></thead>
-            <tbody id="pendingWithdraws"></tbody>
-          </table>
-        </div>
-
-        <div class="section-title">✅ Withdrawal History</div>
-        <div class="table-container">
-          <table>
-            <thead><tr><th>Date & Time</th><th>User ID</th><th>Amount</th><th>Phone Number</th><th>Type</th><th>Status</th></tr></thead>
-            <tbody id="withdrawHistory"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div id="agentTab" class="tab-content hidden"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;"><div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px;"><div style="font-size:10px;color:#9ca3af;font-weight:bold;">TOTAL ACTIVE AGENTS</div><div id="agStatActive" style="font-size:20px;font-weight:bold;color:#fbbf24;margin-top:4px;">0</div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px;"><div style="font-size:10px;color:#9ca3af;font-weight:bold;">TOTAL AGENT INVITES</div><div id="agStatInvites" style="font-size:20px;font-weight:bold;color:#fff;margin-top:4px;">0</div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px;"><div style="font-size:10px;color:#9ca3af;font-weight:bold;">1ST-TIME DEPOSITORS</div><div id="agStatDepositors" style="font-size:20px;font-weight:bold;color:#10b981;margin-top:4px;">0</div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px;"><div style="font-size:10px;color:#9ca3af;font-weight:bold;">TOTAL AGENT COMMISSIONS</div><div id="agStatCommissions" style="font-size:20px;font-weight:bold;color:#38bdf8;margin-top:4px;">0.00 ETB</div></div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:14px;margin-bottom:14px;"><div style="font-size:15px;font-weight:bold;color:#fbbf24;margin-bottom:4px;">👤+ Assign or Update Agent</div><div style="font-size:11px;color:#9ca3af;margin-bottom:12px;">Assign any player as an Agent with custom first-deposit bonus terms. Once assigned, the Agent Dashboard activates automatically on their Mini App so they can monitor invited players and earn rewards when invitees complete their first deposit.</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;"><div><div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">User ID / Phone / Username</div><input type="text" id="agQueryInput" placeholder="e.g. 5925033073 or 09..." style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;"></div><div><div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">1st Deposit Bonus Type</div><select id="agBonusType" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;"><option value="percent">% Percentage of 1st Deposit</option><option value="fixed">Fixed ETB Bonus</option></select></div><div><div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">Bonus Value (%)</div><input type="number" id="agBonusValue" value="10" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;"></div></div><div style="margin-bottom:10px;max-width:260px;"><div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">Reward Wallet</div><select id="agRewardWallet" style="width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;"><option value="win">Win Wallet (Withdrawable)</option><option value="play">Play Wallet</option></select></div><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:10px;"><span style="font-size:11px;color:#9ca3af;">Quick Presets:</span><button onclick="setAgPreset('percent',5)" style="background:#334155;color:#fff;border:none;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:bold;cursor:pointer;">5%</button><button onclick="setAgPreset('percent',10)" style="background:#334155;color:#fff;border:none;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:bold;cursor:pointer;">10%</button><button onclick="setAgPreset('percent',15)" style="background:#334155;color:#fff;border:none;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:bold;cursor:pointer;">15%</button><button onclick="setAgPreset('percent',20)" style="background:#334155;color:#fff;border:none;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:bold;cursor:pointer;">20%</button><button onclick="setAgPreset('fixed',25)" style="background:#334155;color:#fff;border:none;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:bold;cursor:pointer;">25 ETB Fixed</button><button onclick="setAgPreset('fixed',50)" style="background:#334155;color:#fff;border:none;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:bold;cursor:pointer;">50 ETB Fixed</button><button onclick="setAgPreset('fixed',100)" style="background:#334155;color:#fff;border:none;border-radius:5px;padding:4px 9px;font-size:11px;font-weight:bold;cursor:pointer;">100 ETB Fixed</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="agNoteInput" placeholder="Optional note (e.g., VIP Channel Partner)" style="flex:1;min-width:200px;background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;"><button onclick="assignAgentNow()" style="background:#10b981;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:12px;font-weight:bold;cursor:pointer;">✅ Assign / Save Agent</button></div></div><div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:14px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div style="font-size:15px;font-weight:bold;color:#fff;">Active Agents Roster</div><button onclick="loadAgentsTab()" style="background:#38bdf8;color:#000;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:bold;cursor:pointer;">🔄 Refresh</button></div><div class="table-container"><table><thead><tr><th>AGENT</th><th>1ST DEPOSIT BONUS</th><th>WALLET</th><th>INVITED</th><th>DEPOSITORS</th><th>1ST DEP VOLUME</th><th>EARNED</th><th>ACTIONS</th></tr></thead><tbody id="agentsRosterBody"></tbody></table></div></div></div>
-
-      <div id="historyTab" class="tab-content hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div class="section-title" style="margin:0;">✅ Deposits History</div>
-          <button onclick="clearTransactions()" style="background:#ef4444; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:10px;">🗑️ Delete All</button>
-        </div>
-        <div class="table-container">
-          <table>
-            <thead><tr><th>Date & Time</th><th>User ID</th><th>Amount</th><th>Phone Number</th><th>Transaction ID or SMS</th><th>Type</th><th>Status</th></tr></thead>
-            <tbody id="depositHistory"></tbody>
-          </table>
-        </div>
-
-        <div class="section-title">✅ Withdrawal History</div>
-        <div class="table-container">
-          <table>
-            <thead><tr><th>Date & Time</th><th>User ID</th><th>Amount</th><th>Phone Number</th><th>Type</th><th>Status</th></tr></thead>
-            <tbody id="withdrawHistory"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div id="gameTab" class="tab-content hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div class="section-title" style="margin:0;">🎮 Game History</div>
-          <button onclick="clearGameHistory()" style="background:#ef4444; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:10px;">🗑️ Delete All</button>
-        </div>
-        <div class="table-container">
-          <table>
-            <thead><tr><th>Date & Time</th><th>Game ID</th><th>Bet</th><th>Derash</th><th>Winner Cartela</th><th>Winner Name</th></tr></thead>
-            <tbody id="gamesTable"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div id="controlTab" class="tab-content hidden">
+      <div id="dashboardTab" class="tab-content active"><div class="section-title">Dashboard Statistics</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;"><div style="background:#1e293b;border:1px solid #3b82f6;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL BOT USER</div><div id="totalBotUsers" style="font-size:14px;font-weight:bold;color:#fff;margin-top:3px;">0</div></div><div style="background:#1e293b;border:1px solid #10b981;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">ACTIVE PLAYERS</div><div id="activePlayers" style="font-size:14px;font-weight:bold;color:#10b981;margin-top:3px;">0</div></div><div style="background:#1e293b;border:1px solid #f59e0b;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL PLAY WALLET</div><div id="totalPlayWallet" style="font-size:14px;font-weight:bold;color:#fbbf24;margin-top:3px;">0 Birr</div></div><div style="background:#1e293b;border:1px solid #06b6d4;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL WIN WALLET</div><div id="totalWinWallet" style="font-size:14px;font-weight:bold;color:#22d3ee;margin-top:3px;">0 Birr</div></div></div><div class="stats-grid"><div class="stat-card" style="border-color:#3b82f6;"><h3>DAILY DEPOSIT</h3><p id="dailyDeposit" class="blue">0 Birr</p></div><div class="stat-card" style="border-color:#ef4444;"><h3>DAILY WITHDRAW</h3><p id="dailyWithdraw" class="red">0 Birr</p></div></div><div class="stats-grid"><div class="stat-card" style="border-color:#3b82f6;"><h3>WEEKLY DEPOSIT</h3><p id="weeklyDeposit" class="blue">0 Birr</p></div><div class="stat-card" style="border-color:#ef4444;"><h3>WEEKLY WITHDRAW</h3><p id="weeklyWithdraw" class="red">0 Birr</p></div></div><div class="stats-grid"><div class="stat-card" style="border-color:#3b82f6;"><h3>MONTHLY DEPOSIT</h3><p id="monthlyDeposit" class="blue">0 Birr</p></div><div class="stat-card" style="border-color:#ef4444;"><h3>MONTHLY WITHDRAW</h3><p id="monthlyWithdraw" class="red">0 Birr</p></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;margin-bottom:10px;"><div style="background:#1e293b;border:1px solid #22c55e;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL DEPOSITS</div><div id="totalDeposit" style="font-size:14px;font-weight:bold;color:#22c55e;margin-top:3px;">0 Birr</div></div><div style="background:#1e293b;border:1px solid #ef4444;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">TOTAL WITHDRAW</div><div id="totalWithdraw" style="font-size:14px;font-weight:bold;color:#ef4444;margin-top:3px;">0 Birr</div></div><div style="background:#1e293b;border:1px solid #8b5cf6;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">NET PROFITS</div><div id="netTotal" style="font-size:14px;font-weight:bold;color:#a78bfa;margin-top:3px;">0 Birr</div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;"><button onclick="showTab('playersTab')" style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1.5px solid #06b6d4;border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:10px;color:#67e8f9;font-weight:bold;">TOTAL WIN WALLET</div><div id="totalWinWalletBtn" style="font-size:16px;font-weight:900;color:#22d3ee;margin-top:3px;">0 Birr</div></button><button onclick="showTab('playersTab')" style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1.5px solid #22c55e;border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:10px;color:#86efac;font-weight:bold;">DAILY JOINED</div><div id="dailyJoinedUsers" style="font-size:16px;font-weight:900;color:#22c55e;margin-top:3px;">0</div></button><button onclick="refreshChannelLeaves()" style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1.5px solid #f43f5e;border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:10px;color:#fda4af;font-weight:bold;">DAILY LEAVE CHANNEL</div><div id="dailyLeaveChannelCount" style="font-size:16px;font-weight:900;color:#fb7185;margin-top:3px;">0</div></button></div><div class="section-title">Live Activity Feed</div><div id="activityFeed"></div></div><div id="controlTab" class="tab-content hidden">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:12px;">
     <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">ROOM</div><div id="roomBetDisplay2" style="font-size:14px;font-weight:bold;color:#fbbf24;margin-top:4px;">Classic 10 ETB</div></div>
     <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;"><div style="font-size:9px;color:#9ca3af;font-weight:bold;">PHASE</div><div id="gamePhaseDisplay2" style="font-size:14px;font-weight:bold;color:#10b981;margin-top:4px;">WAITING</div></div>
@@ -950,7 +844,7 @@
           if(document.getElementById('dailyJoinedUsers')) document.getElementById('dailyJoinedUsers').innerText = joined24h;
           if(document.getElementById('activePlayers')) document.getElementById('activePlayers').innerText = data.activePlayers;
           if(document.getElementById('navPlayerCount')) document.getElementById('navPlayerCount').innerText = data.activePlayers;
-          if(document.getElementById('totalPlayWallet')) document.getElementById('totalPlayWallet').innerText = `${totalPlay.toFixed(2)} Birr`; if(document.getElementById('totalWinWallet')) document.getElementById('totalWinWallet').innerText = `${totalWin.toFixed(2)} Birr`;
+          if(document.getElementById('totalPlayWallet')) document.getElementById('totalPlayWallet').innerText = `${totalPlay.toFixed(2)} Birr`; if(document.getElementById('totalWinWallet')) document.getElementById('totalWinWallet').innerText = `${totalWin.toFixed(2)} Birr`; if(document.getElementById('totalWinWalletBtn')) document.getElementById('totalWinWalletBtn').innerText = `${totalWin.toFixed(2)} Birr`; refreshChannelLeaves();
           
           if(document.getElementById('dailyDeposit')) document.getElementById('dailyDeposit').innerText = `${(data.dailyDeposit || 0).toFixed(2)} Birr`;
           if(document.getElementById('dailyWithdraw')) document.getElementById('dailyWithdraw').innerText = `${(data.dailyWithdraw || 0).toFixed(2)} Birr`;
@@ -1817,6 +1711,7 @@ function applyAutoRangeNow() { window._autoRangeActive=true; saveLiveBotCount(tr
       document.getElementById('dashboard').style.display = 'none';
       document.getElementById('topNav').style.display = 'none';
     }
-  </script>
+  function refreshChannelLeaves(){if(typeof adminCode==='undefined'||!adminCode)return;fetch('/api/admin/channel-leaves',{headers:{'Authorization':adminCode}}).then(r=>r.json()).then(d=>{const el=document.getElementById('dailyLeaveChannelCount');if(el&&d.count!==undefined)el.innerText=d.count;}).catch(()=>{});}
+</script>
 </body>
 </html>

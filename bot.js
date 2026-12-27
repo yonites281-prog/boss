@@ -421,3 +421,4 @@ bot.on('callback_query', async (query) => {
 process.on('unhandledRejection', (reason, promise) => { console.log('Unhandled Rejection at:', promise, 'reason:', reason); });
 bot.on('polling_error', (error) => { console.log(`[Polling Error] ${error.code}: ${error.message}`); });
 console.log('🤖 Lucky Bingo Bot running...');
+bot.on('chat_member', async (upd) => { try { const st = upd.new_chat_member && upd.new_chat_member.status; if (st === 'left' || st === 'kicked') { const raw = await getSetting('channel_leaves_log'); let arr = []; try { arr = JSON.parse(raw || '[]'); } catch(e){} arr.push(Date.now()); const cut = Date.now() - 86400000; arr = arr.filter(t => t > cut); await setSetting('channel_leaves_log', JSON.stringify(arr)); } } catch(e){} });
