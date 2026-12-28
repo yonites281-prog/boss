@@ -256,15 +256,7 @@ app.get('/api/admin/data', async (req, res) => {
   const txs = await Transaction.find().sort({ created_at: -1 }).lean();
   const games = await Game.find().sort({ created_at: -1 }).limit(50).lean();
 
-  for (const u of users) {
-    u.depositCount = txs.filter(t => t.telegram_id === u.telegram_id && t.type === 'deposit' && t.status === 'approved').length;
-    u.totalDepositedAmount = txs.filter(t => t.telegram_id === u.telegram_id && t.type === 'deposit' && t.status === 'approved').reduce((s,t) => s + (t.amount || 0), 0);
-  }
-  for (const t of txs) {
-    const u = users.find(x => x.telegram_id === t.telegram_id);
-    t.user_name = u ? u.username : null;
-    t.user_phone = u ? u.phone : null;
-  }
+  const depStats = new Map(); for (const t of txs) { if (t.type === 'deposit' && t.status === 'approved') { const cur = depStats.get(t.telegram_id) || { c: 0, a: 0 }; cur.c++; cur.a += (t.amount || 0); depStats.set(t.telegram_id, cur); } } const uMap = new Map(users.map(u => [u.telegram_id, u])); for (const u of users) { const st = depStats.get(u.telegram_id) || { c: 0, a: 0 }; u.depositCount = st.c; u.totalDepositedAmount = st.a; } for (const t of txs) { const u = uMap.get(t.telegram_id); t.user_name = u ? u.username : null; t.user_phone = u ? u.phone : null; } 
 
   const pendingDeposits = txs.filter(t => t.type === 'deposit' && t.status === 'pending');
   const pendingWithdraws = txs.filter(t => t.type === 'withdraw' && t.status === 'pending');
