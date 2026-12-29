@@ -1713,5 +1713,5 @@ function applyAutoRangeNow() { window._autoRangeActive=true; saveLiveBotCount(tr
     }
   function refreshChannelLeaves(){if(typeof adminCode==='undefined'||!adminCode)return;fetch('/api/admin/channel-leaves',{headers:{'Authorization':adminCode}}).then(r=>r.json()).then(d=>{const el=document.getElementById('dailyLeaveChannelCount');if(el&&d.count!==undefined)el.innerText=d.count;}).catch(()=>{});}
 </script>
-</body>
+<script id="sidebarNavFix">document.addEventListener("click",function(e){var btn=e.target.closest(".tab-btn");if(!btn)return;var txt=btn.innerText.toLowerCase();var map={"user directory":"usersTab","deposit":"depositsTab","withdraw":"withdrawalsTab","agent":"agentTab","leaderboard":"leaderboardTab","bonus":"bonusTab","invitation":"inviteTab","robotic":"roboticTab","settings":"settingsTab","live/active":"activePlayersTab","live cartela":"liveCartelasTab","live command":"controlTab","dashboard":"dashboardTab"};for(var k in map){if(txt.includes(k)){var el=document.getElementById(map[k]);if(el){document.querySelectorAll(".tab-content").forEach(function(t){t.classList.remove("active");t.classList.add("hidden");});el.classList.remove("hidden");el.classList.add("active");if(typeof loadData==="function"&&(k==="deposit"||k==="withdraw"||k==="user directory"))loadData();break;}}}});</script></body>
 </html>
