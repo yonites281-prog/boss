@@ -1,4 +1,4 @@
-require('dotenv').config(); require('dotenv').config({ path: '/etc/secrets/.env' });
+﻿require('dotenv').config(); require('dotenv').config({ path: '/etc/secrets/.env' });
 const _tg = require('node-telegram-bot-api');
 const TelegramBot = _tg.default || _tg;
 
@@ -136,7 +136,10 @@ async function sendForceJoinMsg(chatId, refId) {
   });
 }
 
+async function isJoinedChannel(uid) { try { const r = await _axMenu.get('https://telegram.org' + process.env.BOT_TOKEN + '/getChatMember', { params: { chat_id: '@Lucky_official_top', user_id: uid } }); const st = r.data && r.data.result && r.data.result.status; return ['creator', 'administrator', 'member', 'restricted'].includes(st); } catch (e) { return true; } }
+const joinChannelMenu = { reply_markup: { inline_keyboard: [[{ text: '📢 Join Channel', url: 'https://t.me/Lucky_official_top' }], [{ text: '✅ Joined / አረጋግጥ', callback_data: 'check_join' }]] } };
 bot.onText(/\/start(?:\s+(.+))?/, async (msg, match) => {
+  if (!(await isJoinedChannel(msg.from.id))) return sendMessageSafe(msg.chat.id, '⚠️ ቦቱን ለመጠቀም መጀመሪያ የእኛን ቻናል መቀላቀል አለብዎት!\n\nከተቀላቀሉ በኋላ ✅ Joined / አረጋግጥ የሚለውን ይጫኑ፦', joinChannelMenu);
   const chatId = msg.chat.id; 
   const userId = msg.from.id.toString();
   const referrerId = match[1];
@@ -394,6 +397,7 @@ bot.on('callback_query', async (query) => {
       bot.processUpdate({ update_id: Date.now(), message: { message_id: Date.now(), date: Math.floor(Date.now()/1000), chat: query.message.chat, from: query.from, text: refId ? '/start ' + refId : '/start', entities: [{ offset: 0, length: 6, type: 'bot_command' }] } });
       return;
     }
+    if (query.data === 'check_join') { if (await isJoinedChannel(query.from.id)) { await bot.answerCallbackQuery(query.id, { text: '✅ እናመሰግናለን! አሁን መጠቀም ይችላሉ።' }); return sendMessageSafe(query.message.chat.id, '✅ ቻናሉን ስለተቀላቀሉ እናመሰግናለን! ለመቀጠል /start ይጫኑ ወይም ከታች ይምረጡ፦', mainMenu); } else { return bot.answerCallbackQuery(query.id, { text: '❌ ገና ቻናሉን አልተቀላቀሉም! መጀመሪያ Join Channel ይጫኑ።', show_alert: true }); } }
     if (query.data === 'lang_am') bot.answerCallbackQuery(query.id, { text: 'አማርኛ ተመርጧል!' });
     if (query.data === 'lang_en') bot.answerCallbackQuery(query.id, { text: 'English selected!' });
     
