@@ -312,14 +312,7 @@ bot.on('message', async (msg) => {
     }
     else if (text === '🛠 Support') {
       userSessions[userId] = null;
-      const helpTg = await getSetting('help_telegram');
-      sendMessageSafe(chatId, '🛠 Support\n\nለማንኛውም እርዳታ ወይም ጥያቄ ከታች ያለውን ሊንክ ይጫኑ፦', { 
-        reply_markup: { 
-          inline_keyboard: [[
-            { text: '📞 Contact Support', url: 'https://' + 't.me/' + (helpTg || '@eyuel19').replace('@', '') }
-          ]] 
-        } 
-      });
+      sendMessageSafe(chatId, '🛠 Support\n\nለማንኛውም እርዳታ ወይም ጥያቄ እዚህ ያግኙን፦\n👉 @Lucky_bingos_support', { reply_markup: { inline_keyboard: [[{ text: '💬 Contact Support (@Lucky_bingos_support)', url: 'https://t.me' }]] } });
     }
     else {
       const session = userSessions[userId];
