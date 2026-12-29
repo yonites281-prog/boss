@@ -1,4 +1,5 @@
-﻿require('dotenv').config(); require('dotenv').config({ path: '/etc/secrets/.env' });
+﻿const claimedBonuses = new Set();
+require('dotenv').config(); require('dotenv').config({ path: '/etc/secrets/.env' });
 const _tg = require('node-telegram-bot-api');
 const TelegramBot = _tg.default || _tg;
 

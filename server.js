@@ -1,4 +1,5 @@
-﻿require('dotenv').config(); require('dotenv').config({ path: '/etc/secrets/.env' });
+﻿const serverClaimedBonuses = new Set();
+require('dotenv').config(); require('dotenv').config({ path: '/etc/secrets/.env' });
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
