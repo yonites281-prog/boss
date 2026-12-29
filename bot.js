@@ -336,7 +336,7 @@ bot.on('message', async (msg) => {
         }
       }
       else if (session && session.step === 'deposit_tx') {
-        await Transaction.create({ telegram_id: userId, type: 'deposit', amount: session.amount, txid: text });
+        Transaction.create({ telegram_id: userId, type: 'deposit', amount: session.amount, txid: text });
         sendMessageSafe(chatId, `⏳ Pending Transaction...\n\nእባክዎ በትዕግስት ይጠብቁን። ጥያቄዎ ለአስተዳዳሪው ተልኳል፤ ሲጸድቅ መልእክት ይደርስዎታል።`, mainMenu);
         socket.emit('newTransaction');
         userSessions[userId] = null;
@@ -361,9 +361,9 @@ bot.on('message', async (msg) => {
         const amount = session.amount;
         const phone = text;
         
-        await Transaction.create({ telegram_id: userId, type: 'withdraw', amount, phone });
+        Transaction.create({ telegram_id: userId, type: 'withdraw', amount, phone });
         sendMessageSafe(chatId, `⏳ Transaction Pending...\n\nእባክዎ ትንሽ ይታገሱ። ጥያቄዎ ለአስተዳዳሪው ተልኳል።`, mainMenu);
-        sendMessageSafe(ADMIN_ID, `🚨 New Withdrawal Request\n\nUser: @${msg.from.username}\nID: ${userId}\nAmount: ${amount} Birr\nPhone: ${phone}\n\nእባክዎ በ Admin Dashboard ላይ ያጽድቁት።`);
+        axios.post((process.env.RENDER_EXTERNAL_URL || 'https://onrender.com') + '/api/notify-tx', { type: 'bot_tx' }).catch(()=>{}); sendMessageSafe(ADMIN_ID, `🚨 New Withdrawal Request\n\nUser: @${msg.from.username}\nID: ${userId}\nAmount: ${amount} Birr\nPhone: ${phone}\n\nእባክዎ በ Admin Dashboard ላይ ያጽድቁት።`);
         socket.emit('newTransaction');
         userSessions[userId] = null;
       }
