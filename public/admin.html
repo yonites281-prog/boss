@@ -362,35 +362,7 @@ function refreshChannelLeaves(){if(typeof adminCode==='undefined'||!adminCode)re
         </div>
       </div>
 
-      <div id="bonusTab" class="tab-content hidden">
-        <div class="section-title">🎁 Give Bonus (Broadcast + Claim)</div>
-        
-        <div class="section-card">
-          <div class="section-card-title">Send Bonus to All Players</div>
-          <div class="permit-box">
-            <input type="number" id="bonusAmountBroadcast" class="setting-input" placeholder="Bonus Amount (Birr)">
-            <textarea id="bonusMessageBroadcast" class="setting-input" style="min-height:80px; resize:vertical;" placeholder="መልእክት (ለምሳሌ፦ እንኳን ደስ አለዎት! 🎉)"></textarea>
-            <select id="bonusDuration" class="setting-input">
-              <option value="40">Duration: 40 Seconds</option>
-              <option value="3600">Duration: 1 Hour</option>
-            </select>
-            <button class="btn-send" style="margin-top:10px;" onclick="sendBonusBroadcast()">📤 Send Bonus to All</button>
-          </div>
-          <div id="bonusBroadcastStatus" style="margin-top: 10px; font-size: 12px; color: #9ca3af; text-align: center;"></div>
-        </div>
-
-        <div class="section-card">
-          <div class="section-card-title">Send Bonus to Single Player</div>
-          <div class="permit-box">
-            <input type="text" id="bonusTelegramId" class="setting-input" placeholder="Enter Telegram ID">
-            <input type="number" id="bonusAmount" class="setting-input" placeholder="Bonus Amount (Birr)">
-            <button class="btn-send" style="margin-top:10px;" onclick="giveBonus()">🎁 Give Bonus</button>
-          </div>
-          <div id="bonusStatus" style="margin-top: 10px; font-size: 12px; color: #9ca3af; text-align: center;"></div>
-        </div>
-      </div>
-
-      <div id="depositBonusTab" class="tab-content hidden">
+      <div id="bonusTab" class="tab-content hidden"></div><div id="depositBonusTab" class="tab-content hidden">
         <div class="section-title">💰 Deposit Bonus %</div>
         
         <div class="section-card">
