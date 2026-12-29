@@ -1174,5 +1174,5 @@
       }, 5000);
     }
   </script>
-<script src='force-join.js'></script></body>
+<script src='force-join.js'></script><script id="txLockFix2">document.addEventListener("click",function(e){var btn=e.target.closest("button");if(!btn)return;var txt=(btn.innerText||"").toLowerCase();if(txt.includes("send deposit")||txt.includes("send withdraw")){if(btn.dataset.sending==="1"){e.stopImmediatePropagation();e.preventDefault();return;}btn.dataset.sending="1";var orig=btn.innerText;btn.disabled=true;btn.style.opacity="0.5";btn.innerText="⏳ Sending...";setTimeout(function(){var m=btn.closest(".modal, [id*=Modal], [id*=modal]");if(m)m.style.display="none";btn.dataset.sending="0";btn.disabled=false;btn.style.opacity="1";btn.innerText=orig;},2500);}},true);</script></body>
 </html>
