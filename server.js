@@ -24,7 +24,7 @@ async function sendTelegramMessage(chatId, text, extra = {}) {
 }
 
 // ==================== MONGODB CONNECTION ====================
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(process.env.MONGODB_URI, { dbName: 'eyuelget19_db' })
   .then(() => console.log('✅ Connected to MongoDB Atlas'))
   .catch(err => console.error('❌ MongoDB Connection Error:', err));
 
