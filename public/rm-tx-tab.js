@@ -1,0 +1,1 @@
+﻿(function(){ function rmHist(){ document.querySelectorAll('.tab-btn').forEach(function(b){ var t = (b.innerText || '').toLowerCase(); if (t.indexOf('transaction') !== -1 || t.indexOf('history /') !== -1 || t.indexOf('history/') !== -1) { b.remove(); } }); } document.addEventListener('DOMContentLoaded', rmHist); setTimeout(rmHist, 100); })();
