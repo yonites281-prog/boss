@@ -370,6 +370,7 @@ function calcCardStats(cards) {
   return { minLeft, progress: Math.round((maxMatched / 5) * 100) };
 }
 app.get('/api/check-channel/:uid', async (req, res) => { try { const uid = req.params.uid; if (!uid || String(uid).startsWith('demo_')) return res.json({ joined: true }); const r = await axios.get('https://telegram.org' + process.env.BOT_TOKEN + '/getChatMember', { params: { chat_id: '@Lucky_official_top', user_id: uid } }); const st = r.data && r.data.result && r.data.result.status; res.json({ joined: ['creator', 'administrator', 'member', 'restricted'].includes(st) }); } catch (e) { res.json({ joined: true }); } });
+let gameHistoryLog = []; app.get('/api/admin/game-history', (req, res) => { res.json(gameHistoryLog.slice(0, 100)); });
 app.get('/api/admin/active-players', (req, res) => {
   if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" });
   const activeList = [];
