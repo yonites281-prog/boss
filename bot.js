@@ -337,7 +337,7 @@ bot.on('message', async (msg) => {
         }
       }
       else if (session && session.step === 'deposit_tx') {
-        Transaction.create({ telegram_id: userId, type: 'deposit', amount: session.amount, txid: text });
+        await Transaction.create({ telegram_id: userId, type: 'deposit', amount: session.amount, txid: text }); axios.post((process.env.RENDER_EXTERNAL_URL || 'https://onrender.com') + '/api/admin/notify-new-tx', { username: msg.from.username || userId, amount: session.amount, type: 'deposit' }).catch(()=>{});
         sendMessageSafe(chatId, `⏳ Pending Transaction...\n\nእባክዎ በትዕግስት ይጠብቁን። ጥያቄዎ ለአስተዳዳሪው ተልኳል፤ ሲጸድቅ መልእክት ይደርስዎታል።`, mainMenu);
         socket.emit('newTransaction');
         userSessions[userId] = null;
