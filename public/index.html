@@ -463,7 +463,7 @@
     let femaleVoice = null;
 
     function loadFemaleVoice() {
-      if (!('speechSynthesis' in window)) return;
+      
       const voices = window.speechSynthesis.getVoices();
       const preferredNames = ['female', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'zira', 'susan', 'fiona', 'google uk english female', 'google us english'];
       for (const v of voices) {
@@ -483,7 +483,7 @@
 
     function speakBall(ball) {
       if (!soundEnabled) return;
-      if (!('speechSynthesis' in window)) return;
+      
       try {
         const p = ball.n <= 15 ? 'B' : (ball.n <= 30 ? 'I' : (ball.n <= 45 ? 'N' : (ball.n <= 60 ? 'G' : 'O'))); if (window._amAudio) { window._amAudio.pause(); window._amAudio.currentTime = 0; } window._amAudio = new Audio('voice/' + p + ball.n + '.mp3'); window._amAudio.play().catch(()=>{}); return;
         const p = ball.n <= 15 ? 'B' : (ball.n <= 30 ? 'I' : (ball.n <= 45 ? 'N' : (ball.n <= 60 ? 'G' : 'O'))); if (window._amAudio) { window._amAudio.pause(); window._amAudio.currentTime = 0; } window._amAudio = new Audio('voice/' + p + ball.n + '.mp3'); window._amAudio.play().catch(()=>{}); return; const utter = new SpeechSynthesisUtterance(`${ball.l} ${ball.n}`);
