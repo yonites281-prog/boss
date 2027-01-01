@@ -969,22 +969,22 @@ async function endGame(winners) {
         }
       }
     }
-    /* SAVE_ROUND_GH_V2 */
+    /* SAVE_ROUND_GH_V3 */
     (async () => {
       try {
         const totalRounds = await Game.countDocuments();
         const roundNum = totalRounds + 1;
         const winnerStr = (finalWinners && finalWinners.length > 0)
-          ? finalWinners.map(w => (w.name || w.username || w.uid || 'Player') + ' (Cartela #' + (w.cid || '-') + ')').join(', ')
+          ? finalWinners.map(w => (w.isBot ? '🤖 ' : '') + (w.name || w.username || w.uid || 'Player') + ' (Cartela #' + (w.cid || '-') + ')').join(', ')
           : 'No Winner';
         const derashAmt = Number(payout || game.derash || 0);
-        const playersCnt = game.players ? game.players.size : (game.taken ? game.taken.size : 0);
+        const cartelasSelected = game.taken ? game.taken.size : 0;
         await Game.create({
           round: roundNum,
           winners: winnerStr,
           payout: derashAmt,
           derash: derashAmt,
-          playersCount: playersCnt,
+          playersCount: cartelasSelected,
           created_at: new Date()
         });
       } catch (e) {}
