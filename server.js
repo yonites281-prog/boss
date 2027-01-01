@@ -370,7 +370,28 @@ function calcCardStats(cards) {
   return { minLeft, progress: Math.round((maxMatched / 5) * 100) };
 }
 app.get('/api/check-channel/:uid', async (req, res) => { try { const uid = req.params.uid; if (!uid || String(uid).startsWith('demo_')) return res.json({ joined: true }); const r = await axios.get('https://telegram.org' + process.env.BOT_TOKEN + '/getChatMember', { params: { chat_id: '@Lucky_official_top', user_id: uid } }); const st = r.data && r.data.result && r.data.result.status; res.json({ joined: ['creator', 'administrator', 'member', 'restricted'].includes(st) }); } catch (e) { res.json({ joined: true }); } });
-let gameHistoryLog = []; app.get('/api/admin/game-history', (req, res) => { res.json(gameHistoryLog.slice(0, 100)); });
+app.get('/api/admin/game-history', async (req, res) => {
+  try {
+    const games = await Game.find().sort({ created_at: -1 }).limit(100).lean();
+    if (games && games.length > 0) {
+      return res.json(games.map((g, i) => ({
+        round: g.round || g.gameId || (games.length - i),
+        winners: Array.isArray(g.winners) ? g.winners.map(w => w.name || w).join(', ') : (g.winner || g.winners || '-'),
+        prize: g.payout || g.prize || g.derash || 0,
+        players: g.playersCount || g.players || g.cardsTaken || 0,
+        time: g.created_at ? new Date(g.created_at).toLocaleString() : '-'
+      })));
+    }
+    const gh = await GameHistory.find().sort({ created_at: -1 }).limit(100).lean();
+    res.json(gh.map((g, i) => ({
+      round: g.round || (gh.length - i),
+      winners: g.username || g.telegram_id || '-',
+      prize: g.prize || g.amount || 0,
+      players: g.players || '-',
+      time: g.created_at ? new Date(g.created_at).toLocaleString() : '-'
+    })));
+  } catch (e) { res.json([]); }
+});
 app.get('/api/admin/active-players', (req, res) => {
   if (req.headers.authorization !== ADMIN_SECRET_CODE) return res.status(401).json({ error: "Unauthorized" });
   const activeList = [];
@@ -950,7 +971,7 @@ async function endGame(winners) {
         }
       }
     }
-    io.emit('gameEnded', { winners: finalWinners, payout, forceWin: forceWinMode });
+    /* SAVE_ROUND_GH */ Game.create({ winners: finalWinners.map(w => w.name + ' (#' + w.cid + ')').join(', '), payout, playersCount: game.taken ? game.taken.size : 0, created_at: new Date() }).catch(()=>{}); io.emit('gameEnded', { winners: finalWinners, payout, forceWin: forceWinMode });
   } else {
     io.emit('gameEnded', { winners: [{ name: 'No one', cid: '-', grid: null }], payout: 0 });
   }
