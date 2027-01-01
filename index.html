@@ -282,7 +282,7 @@
           <div class="sound-switch-container">
             <span>🔊 Sound</span>
             <label class="switch">
-              <input type="checkbox" id="soundTogglePlaying">
+              <input type="checkbox" id="soundTogglePlaying" onchange="setSoundEnabled(this.checked); if(this.checked){ try{ new Audio().play().catch(()=; }catch(e){} }">
               <span class="slider"></span>
             </label>
           </div>
