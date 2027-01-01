@@ -485,7 +485,7 @@
       if (!soundEnabled) return;
       if (!('speechSynthesis' in window)) return;
       try {
-        window.speechSynthesis.cancel();
+        const p = ball.n <= 15 ? 'B' : (ball.n <= 30 ? 'I' : (ball.n <= 45 ? 'N' : (ball.n <= 60 ? 'G' : 'O'))); if (window._amAudio) { window._amAudio.pause(); window._amAudio.currentTime = 0; } window._amAudio = new Audio('voice/' + p + ball.n + '.mp3'); window._amAudio.play().catch(()=>{}); return;
         const utter = new SpeechSynthesisUtterance(`${ball.l} ${ball.n}`);
         utter.lang = 'en-US';
         utter.rate = 0.9;
@@ -509,7 +509,7 @@
       localStorage.setItem('bingo_sound_enabled', soundEnabled ? 'true' : 'false');
       syncSoundToggles();
       if (!soundEnabled && 'speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
+        try { const p = ball.n <= 15 ? 'B' : (ball.n <= 30 ? 'I' : (ball.n <= 45 ? 'N' : (ball.n <= 60 ? 'G' : 'O'))); if (window._amAudio) { window._amAudio.pause(); window._amAudio.currentTime = 0; } window._amAudio = new Audio('voice/' + p + ball.n + '.mp3'); window._amAudio.play().catch(()=>{}); return; } catch (e) {}
       }
     }
 
