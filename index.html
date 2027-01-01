@@ -891,7 +891,7 @@
         }
       });
 
-      if(window.playAmharicNow) window.playAmharicNow(ball);
+      speakBall(ball);
     });
 
     socket.on('gameEnded', (data) => {
