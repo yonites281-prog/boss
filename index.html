@@ -486,12 +486,12 @@
       if (!('speechSynthesis' in window)) return;
       try {
         const p = ball.n <= 15 ? 'B' : (ball.n <= 30 ? 'I' : (ball.n <= 45 ? 'N' : (ball.n <= 60 ? 'G' : 'O'))); if (window._amAudio) { window._amAudio.pause(); window._amAudio.currentTime = 0; } window._amAudio = new Audio('voice/' + p + ball.n + '.mp3'); window._amAudio.play().catch(()=>{}); return;
-        const utter = new SpeechSynthesisUtterance(`${ball.l} ${ball.n}`);
+        const p = ball.n <= 15 ? 'B' : (ball.n <= 30 ? 'I' : (ball.n <= 45 ? 'N' : (ball.n <= 60 ? 'G' : 'O'))); if (window._amAudio) { window._amAudio.pause(); window._amAudio.currentTime = 0; } window._amAudio = new Audio('voice/' + p + ball.n + '.mp3'); window._amAudio.play().catch(()=>{}); return; const utter = new SpeechSynthesisUtterance(`${ball.l} ${ball.n}`);
         utter.lang = 'en-US';
         utter.rate = 0.9;
         utter.pitch = 1.2;
         if (femaleVoice) utter.voice = femaleVoice;
-        window.speechSynthesis.speak(utter);
+        
       } catch (e) {
         console.error('Speech error:', e);
       }
