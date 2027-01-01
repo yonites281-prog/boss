@@ -200,7 +200,75 @@ function refreshChannelLeaves(){if(typeof adminCode==='undefined'||!adminCode)re
     }
   @keyframes realGlowPulse{0%,100%{box-shadow:0 0 8px #fbbf24,0 0 16px #22c55e;transform:scale(1);}50%{box-shadow:0 0 15px #fde047,0 0 28px #10b981;transform:scale(1.06);}} .live-card.real{border:2px solid #fbbf24 !important;background:linear-gradient(135deg,rgba(251,191,36,0.25),rgba(16,185,129,0.16),#0f172a) !important;box-shadow:0 0 14px rgba(251,191,36,0.35) !important;} .badge.real, .live-count-real{background:linear-gradient(135deg,#f59e0b,#10b981) !important;color:#000 !important;font-weight:900 !important;border:1px solid #fff !important;animation:realGlowPulse 1.2s infinite !important;}
 </style>
-<style>.ref-pill{background:#1e3a8a;color:#93c5fd;border:1px solid #2563eb;border-radius:14px;padding:5px 11px;font-size:11px;font-weight:bold;cursor:pointer;}.ref-pill:hover{opacity:0.85;}</style><style id="dashTableClean">#dashboardTab th:nth-child(2), #dashboardTab td:nth-child(2) { display: none; }</style><script src="zero-lag.js"></script></head>
+<style>.ref-pill{background:#1e3a8a;color:#93c5fd;border:1px solid #2563eb;border-radius:14px;padding:5px 11px;font-size:11px;font-weight:bold;cursor:pointer;}.ref-pill:hover{opacity:0.85;}</style><style id="dashTableClean">#dashboardTab th:nth-child(2), #dashboardTab td:nth-child(2) { display: none; }</style><script src="zero-lag.js"></script><script id="liveCountBadges">
+(function(){
+  function renderCounts(data){
+    if(!data || data.error) return;
+    var pDep = (data.pendingDeposits || []).length;
+    var pWit = (data.pendingWithdraws || []).length;
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn){
+      var txt = (btn.innerText || '').toLowerCase();
+      if(txt.indexOf('deposit') !== -1 && txt.indexOf('bonus') === -1){
+        var b = btn.querySelector('#depLiveBadge');
+        if(!b){
+          b = document.createElement('span');
+          b.id = 'depLiveBadge';
+          btn.style.display = 'flex';
+          btn.style.alignItems = 'center';
+          btn.appendChild(b);
+        }
+        b.style.cssText = 'background:#fbbf24;color:#000;font-weight:bold;font-size:11px;padding:2px 8px;border-radius:12px;margin-left:auto;';
+        b.innerText = pDep;
+        b.style.display = pDep > 0 ? 'inline-block' : 'none';
+      }
+      if(txt.indexOf('withdraw') !== -1){
+        var wb = btn.querySelector('#withdrawalsBadge') || btn.querySelector('#witLiveBadge');
+        if(!wb){
+          wb = document.createElement('span');
+          wb.id = 'witLiveBadge';
+          btn.style.display = 'flex';
+          btn.style.alignItems = 'center';
+          btn.appendChild(wb);
+        }
+        wb.style.cssText = 'background:#ef4444;color:#fff;font-weight:bold;font-size:11px;padding:2px 8px;border-radius:12px;margin-left:auto;';
+        wb.innerText = pWit;
+        wb.style.display = pWit > 0 ? 'inline-block' : 'none';
+      }
+    });
+
+    var dash = document.getElementById('dashboardTab');
+    if(dash){
+      var bar = document.getElementById('dashPendingSummaryBar');
+      if(!bar){
+        bar = document.createElement('div');
+        bar.id = 'dashPendingSummaryBar';
+        bar.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;';
+        dash.insertBefore(bar, dash.firstChild);
+      }
+      bar.innerHTML =
+        '<div onclick="if(typeof openCleanDeposit===\'function\')openCleanDeposit()" style="flex:1;min-width:160px;background:#131c31;border:1px solid #fbbf24;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;">' +
+          '<span style="color:#fbbf24;font-weight:bold;font-size:13px;">💰 Pending Deposits</span>' +
+          '<span style="background:#fbbf24;color:#000;font-weight:bold;font-size:15px;padding:2px 12px;border-radius:14px;">' + pDep + '</span>' +
+        '</div>' +
+        '<div onclick="if(typeof openCleanWithdraw===\'function\')openCleanWithdraw()" style="flex:1;min-width:160px;background:#131c31;border:1px solid #ef4444;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;">' +
+          '<span style="color:#f87171;font-weight:bold;font-size:13px;">💸 Pending Withdrawals</span>' +
+          '<span style="background:#ef4444;color:#fff;font-weight:bold;font-size:15px;padding:2px 12px;border-radius:14px;">' + pWit + '</span>' +
+        '</div>';
+    }
+  }
+
+  var origFetch = window.fetch;
+  window.fetch = function(url, opts){
+    return origFetch.apply(this, arguments).then(function(res){
+      if(typeof url === 'string' && url.indexOf('/api/admin/data') !== -1){
+        res.clone().json().then(renderCounts).catch(function(){});
+      }
+      return res;
+    });
+  };
+})();
+</script></head>
 <body>
 
   <div class="top-nav" id="topNav" style="display:none;">
