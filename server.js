@@ -381,21 +381,11 @@ app.delete('/api/admin/game-history/clear', async (req, res) => {
 app.get('/api/admin/game-history', async (req, res) => {
   try {
     const games = await Game.find().sort({ created_at: -1 }).limit(100).lean();
-    if (games && games.length > 0) {
-      return res.json(games.map((g, i) => ({
-        round: g.round || g.gameId || (games.length - i),
-        winners: Array.isArray(g.winners) ? g.winners.map(w => w.name || w).join(', ') : (g.winner || g.winners || '-'),
-        prize: g.payout || g.prize || g.derash || 0,
-        players: g.playersCount || g.players || g.cardsTaken || 0,
-        time: g.created_at ? new Date(g.created_at).toLocaleString() : '-'
-      })));
-    }
-    const gh = await GameHistory.find().sort({ created_at: -1 }).limit(100).lean();
-    res.json(gh.map((g, i) => ({
-      round: g.round || (gh.length - i),
-      winners: g.username || g.telegram_id || '-',
-      prize: g.prize || g.amount || 0,
-      players: g.players || '-',
+    return res.json((games || []).map((g, i) => ({
+      round: g.round || (games.length - i),
+      winners: g.winners || g.winner || '-',
+      prize: g.derash || g.payout || g.prize || 0,
+      players: g.playersCount || g.players || 0,
       time: g.created_at ? new Date(g.created_at).toLocaleString() : '-'
     })));
   } catch (e) { res.json([]); }
@@ -979,7 +969,27 @@ async function endGame(winners) {
         }
       }
     }
-    /* SAVE_ROUND_GH */ Game.create({ winners: finalWinners.map(w => w.name + ' (#' + w.cid + ')').join(', '), payout, playersCount: game.taken ? game.taken.size : 0, created_at: new Date() }).catch(()=>{}); io.emit('gameEnded', { winners: finalWinners, payout, forceWin: forceWinMode });
+    /* SAVE_ROUND_GH_V2 */
+    (async () => {
+      try {
+        const totalRounds = await Game.countDocuments();
+        const roundNum = totalRounds + 1;
+        const winnerStr = (finalWinners && finalWinners.length > 0)
+          ? finalWinners.map(w => (w.name || w.username || w.uid || 'Player') + ' (Cartela #' + (w.cid || '-') + ')').join(', ')
+          : 'No Winner';
+        const derashAmt = Number(payout || game.derash || 0);
+        const playersCnt = game.players ? game.players.size : (game.taken ? game.taken.size : 0);
+        await Game.create({
+          round: roundNum,
+          winners: winnerStr,
+          payout: derashAmt,
+          derash: derashAmt,
+          playersCount: playersCnt,
+          created_at: new Date()
+        });
+      } catch (e) {}
+    })();
+    io.emit('gameEnded', { winners: finalWinners, payout, forceWin: forceWinMode });
   } else {
     io.emit('gameEnded', { winners: [{ name: 'No one', cid: '-', grid: null }], payout: 0 });
   }
