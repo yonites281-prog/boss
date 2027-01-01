@@ -282,7 +282,7 @@
           <div class="sound-switch-container">
             <span>🔊 Sound</span>
             <label class="switch">
-              <input type="checkbox" id="soundTogglePlaying" onchange="setSoundEnabled(this.checked); if(this.checked && window._amAudio){ window._amAudio.play().catch(function(){}); }">
+              <input type="checkbox" id="soundTogglePlaying" onchange="setSoundEnabled(this.checked); if(this.checked && window._amAudio){ window._amAudio.play().catch(()=>{}); }">
               <span class="slider"></span>
             </label>
           </div>
@@ -481,7 +481,19 @@
       window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
     }
 
-    window._amAudio = new Audio(); function speakBall(ball) { if (!soundEnabled || !ball) return; try { const n = parseInt(ball.n, 10); const p = n <= 15 ? 'B' : (n <= 30 ? 'I' : (n <= 45 ? 'N' : (n <= 60 ? 'G' : 'O'))); window._amAudio.pause(); window._amAudio.src = './voice/' + p + n + '.mp3'; window._amAudio.currentTime = 0; window._amAudio.play().catch(function(){}); } catch(e) {} }
+    window._amAudio = new Audio(); window._amAudio = new Audio();
+    function speakBall(ball) {
+      if (!soundEnabled || !ball) return;
+      const n = parseInt(ball.n, 10);
+      if (!n || n < 1 || n > 75) return;
+      const p = n <= 15 ? 'B' : (n <= 30 ? 'I' : (n <= 45 ? 'N' : (n <= 60 ? 'G' : 'O')));
+      try {
+        window._amAudio.pause();
+        window._amAudio.src = 'voice/' + p + n + '.mp3';
+        window._amAudio.currentTime = 0;
+        window._amAudio.play().catch(err => console.log('Voice play err:', err));
+      } catch (e) {}
+    }
 
     function syncSoundToggles() {
       const playingToggle = document.getElementById('soundTogglePlaying');
